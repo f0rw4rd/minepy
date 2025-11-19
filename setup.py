@@ -1,6 +1,7 @@
 from setuptools import setup, Extension
 from setuptools.command.build_ext import build_ext
 from pkg_resources import get_platform
+from Cython.Build import cythonize
 
 
 # import numpy only when it is needed
@@ -15,12 +16,12 @@ if get_platform() == "win32" or get_platform() == "win-amd64":
 else:
     libraries = ['m']
 
-ext_modules = [
+ext_modules = cythonize([
     Extension("minepy.mine",
-              ["minepy/mine.c", "libmine/mine.c"],
+              ["minepy/mine.pyx", "libmine/mine.c"],
               libraries=libraries,
               extra_compile_args=['-Wall'])
-    ]
+    ], compiler_directives={'language_level': '3'})
 
 classifiers = [
     'Development Status :: 5 - Production/Stable',
@@ -31,12 +32,15 @@ classifiers = [
     'Programming Language :: Cython',
     'Programming Language :: Python',
     'Programming Language :: Python :: 3',
+    'Programming Language :: Python :: 3.11',
+    'Programming Language :: Python :: 3.12',
+    'Programming Language :: Python :: 3.13',
     'Programming Language :: Other',
     'Operating System :: OS Independent'
     ]
 
 setup(name = 'minepy',
-      version='1.2.6',
+      version='1.3.0',
       description='minepy - Maximal Information-based Nonparametric Exploration',
       long_description=open('README.rst').read(),
       author='Davide Albanese',
@@ -47,8 +51,8 @@ setup(name = 'minepy',
       download_url='http://minepy.readthedocs.io',
       license='GPLv3',
       packages=['minepy'],
-      setup_requires = ['numpy >= 1.3.0'],
-      install_requires = ['numpy >= 1.3.0'],
+      setup_requires = ['numpy >= 1.19.0', 'Cython >= 3.0.0'],
+      install_requires = ['numpy >= 1.19.0'],
       classifiers=classifiers,
       ext_modules=ext_modules,
       cmdclass = {'build_ext': build_ext_custom}

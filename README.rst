@@ -11,6 +11,9 @@ minepy - Maximal Information-based Nonparametric Exploration
 .. image:: https://badge.fury.io/py/minepy.svg
     :target: https://badge.fury.io/py/minepy
 
+**Version 1.3.0** adds Python 3.11+ and NumPy 2.x support via Cython 3.0 upgrade.
+Requires Python 3.11 or later.
+
 minepy provides a library for the Maximal Information-based
 Nonparametric Exploration (**MIC** and **MINE family**). Key features:
 
@@ -20,7 +23,7 @@ Nonparametric Exploration (**MIC** and **MINE family**). Key features:
   **Generalized Mean Information Coefficient** (GMIC, DOI: arXiv:1308.5712);
 * an **ANSI C library**
 * a **C++** interface;
-* an efficient **Python API** (Python 2 and 3 compatibility);
+* an efficient **Python API** (Python 3.11+ compatibility);
 * an efficient **MATLAB/OCTAVE API**;
 
 minepy is an open-source, GPLv3-licensed software.

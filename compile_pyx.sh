@@ -1,3 +1,3 @@
 #!/bin/sh
 
-cython minepy/mine.pyx
+cython -3 minepy/mine.pyx

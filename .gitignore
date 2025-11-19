@@ -9,3 +9,7 @@ MANIFEST
 minepy.egg-info
 .vscode
 .eggs
+minepy/mine.c
+*.so
+*.pyd
+__pycache__/
